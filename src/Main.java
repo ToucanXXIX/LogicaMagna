@@ -1,7 +1,7 @@
-void main() {
-    IO.println(String.format("Hello and welcome!"));
+import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
-    for (int i = 1; i <= 5; i++) {
-        IO.println("i = " + i);
-    }
+void main() {
+    LogicaMagna game = new LogicaMagna();
 }

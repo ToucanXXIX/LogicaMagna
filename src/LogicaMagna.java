@@ -1,0 +1,104 @@
+import javax.swing.border.Border;
+import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
+/**
+ * Main application class
+ */
+public class LogicaMagna {
+    public enum AppState {
+        MENU,
+        LEVEL_SELECT,
+        GAME,
+        SETTINGS
+    }
+
+    private Frame gameWindow;
+    private final CardLayout cards = new CardLayout();
+    private final Panel views = new Panel(cards);
+    private AppState state = AppState.MENU;
+
+    /**
+     * Basic window setup
+     */
+    private void setupGameWindow() {
+        gameWindow = new Frame("LogicaMagna");
+        gameWindow.setSize(1280, 720);
+        gameWindow.setLayout(new BorderLayout());
+        gameWindow.add(views, BorderLayout.CENTER);
+
+        //Register panels
+        views.add(buildMenuPanel(), AppState.MENU.name());
+        views.add(buildLevelSelectPanel(), AppState.LEVEL_SELECT.name());
+        views.add(buildGamePanel(), AppState.GAME.name());
+        views.add(buildSettingsPanel(), AppState.SETTINGS.name());
+
+        gameWindow.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                Dialog dialog = new Dialog(gameWindow, "Exit?", true);
+                dialog.setLayout(new FlowLayout());
+                dialog.add(new Label("Are you sure you want to exit?"));
+                Button yes = new Button("Yes");
+                Button no = new Button("No");
+                dialog.add(yes);
+                dialog.add(no);
+                yes.addActionListener(event -> {
+                    dialog.dispose();
+                    gameWindow.dispose();
+                    System.exit(0);
+                });
+                no.addActionListener(event -> {
+                    dialog.dispose();
+                });
+
+                dialog.pack();
+                dialog.setLocationRelativeTo(gameWindow);
+                dialog.setVisible(true);
+            }
+        });
+        gameWindow.setVisible(true);
+    }
+
+    private Panel buildMenuPanel() {
+        Panel p = new Panel(new FlowLayout());
+
+        Button play = new Button("Play");
+        play.addActionListener(e -> setState(AppState.LEVEL_SELECT));
+        p.add(play);
+
+        Button settings = new Button("Settings");
+        settings.addActionListener(e -> setState(AppState.SETTINGS));
+        p.add(settings);
+        // TODO(): implement
+        return p;
+    }
+
+    private Panel buildLevelSelectPanel() {
+        Panel p = new Panel();
+        // TODO(): implement
+        return p;
+    }
+
+    private Panel buildGamePanel() {
+        Panel p = new Panel();
+        // TODO(): implement
+        return p;
+    }
+
+    private Panel buildSettingsPanel() {
+        Panel p = new Panel();
+        // TODO(): implement
+        return p;
+    }
+
+    public void setState(AppState newState) {
+        state = newState;
+        cards.show(views, state.name());
+    }
+
+    public LogicaMagna() {
+        setupGameWindow();
+    }
+}
