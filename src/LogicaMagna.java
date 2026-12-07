@@ -1,4 +1,3 @@
-import javax.swing.border.Border;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -62,16 +61,33 @@ public class LogicaMagna {
     }
 
     private Panel buildMenuPanel() {
-        Panel p = new Panel(new FlowLayout());
+        Panel p = new Panel(new GridLayout(1, 3));
+        p.add(new Panel());
+
+        Panel center = new Panel(new GridBagLayout());
+        p.add(center);
+
+        Panel col = new Panel(new GridLayout(4, 1, 0, 20));
+        center.add(col);
+
+        Label title = new Label("LogicaMagna", Label.CENTER);
+        title.setFont(new Font("SansSerif", Font.BOLD, 48));
+        col.add(title);
 
         Button play = new Button("Play");
         play.addActionListener(e -> setState(AppState.LEVEL_SELECT));
-        p.add(play);
+        col.add(play);
 
         Button settings = new Button("Settings");
         settings.addActionListener(e -> setState(AppState.SETTINGS));
-        p.add(settings);
-        // TODO(): implement
+        col.add(settings);
+
+        Button exit = new Button("Exit");
+        exit.addActionListener(e -> gameWindow.dispatchEvent(new WindowEvent(gameWindow, WindowEvent.WINDOW_CLOSING)));
+        col.add(exit);
+
+        p.add(new Panel());
+
         return p;
     }
 
