@@ -102,11 +102,9 @@ public class LogicaMagna {
         p.add(title, BorderLayout.NORTH);
 
         Panel levelGrid = new Panel(new GridLayout(0, 7, 20, 20));
-        int idx = 0;
         final File[] levels = dataManager.getLevelList();
         for(File level : levels) {
-            idx++;
-            Button b = new Button(String.valueOf(idx));
+            Button b = new Button(DataManager.getLevelName(level));
             b.addActionListener(e -> {
                 //TODO(): Set what level to load and switch to game panel
             });

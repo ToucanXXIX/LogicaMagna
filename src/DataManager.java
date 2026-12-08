@@ -1,6 +1,9 @@
 import java.io.File;
+import java.io.Reader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.Arrays;
-import java.util.stream.Collectors;
+import com.google.gson.Gson;
 
 public class DataManager {
     private File dataPath;
@@ -24,5 +27,14 @@ public class DataManager {
     File[] getLevelList() {
         File[] levels = new File(dataPath.getPath() + "/levels").listFiles();
         return Arrays.stream(levels).filter(file -> file.canRead() /* TODO(): check if level file is valid */).toArray(File[]::new);
+    }
+
+    public static String getLevelName(File path) {
+        try (Reader reader = new FileReader(path)) {
+            Level level = new Gson().fromJson(reader, Level.class);
+            return level.name;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
