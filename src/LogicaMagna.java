@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -14,9 +15,9 @@ public class LogicaMagna {
         SETTINGS
     }
 
-    private Frame gameWindow;
+    private JFrame gameWindow;
     private final CardLayout cards = new CardLayout();
-    private final Panel views = new Panel(cards);
+    private final JPanel views = new JPanel(cards);
     private AppState state = AppState.MENU;
 
     private final DataManager dataManager;
@@ -25,7 +26,7 @@ public class LogicaMagna {
      * Basic window setup
      */
     private void setupGameWindow() {
-        gameWindow = new Frame("LogicaMagna");
+        gameWindow = new JFrame("LogicaMagna");
         gameWindow.setSize(1280, 720);
         gameWindow.setLayout(new BorderLayout());
         gameWindow.add(views, BorderLayout.CENTER);
@@ -39,72 +40,63 @@ public class LogicaMagna {
         gameWindow.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
-                Dialog dialog = new Dialog(gameWindow, "Exit?", true);
-                dialog.setLayout(new FlowLayout());
-                dialog.add(new Label("Are you sure you want to exit?"));
-                Button yes = new Button("Yes");
-                Button no = new Button("No");
-                dialog.add(yes);
-                dialog.add(no);
-                yes.addActionListener(event -> {
-                    dialog.dispose();
+                int choice = JOptionPane.showConfirmDialog(
+                        gameWindow,
+                        "Are you sure you want to exit?",
+                        "Exit?",
+                        JOptionPane.YES_NO_OPTION
+                        );
+                if(choice == JOptionPane.YES_OPTION) {
                     gameWindow.dispose();
                     System.exit(0);
-                });
-                no.addActionListener(event -> {
-                    dialog.dispose();
-                });
-
-                dialog.pack();
-                dialog.setLocationRelativeTo(gameWindow);
-                dialog.setVisible(true);
+                }
             }
         });
         gameWindow.setVisible(true);
     }
 
-    private Panel buildMenuPanel() {
-        Panel p = new Panel(new GridLayout(1, 3));
-        p.add(new Panel());
+    private JPanel buildMenuPanel() {
+        JPanel p = new JPanel(new GridLayout(1, 3));
+        p.add(new JPanel());
 
-        Panel center = new Panel(new GridBagLayout());
+        JPanel center = new JPanel(new GridBagLayout());
         p.add(center);
 
-        Panel col = new Panel(new GridLayout(4, 1, 0, 20));
+        JPanel col = new JPanel(new GridLayout(4, 1, 0, 20));
         center.add(col);
 
-        Label title = new Label("LogicaMagna", Label.CENTER);
+        JLabel title = new JLabel("LogicaMagna", SwingConstants.CENTER);
         title.setFont(new Font("SansSerif", Font.BOLD, 48));
         col.add(title);
 
-        Button play = new Button("Play");
+        JButton play = new JButton("Play");
         play.addActionListener(e -> setState(AppState.LEVEL_SELECT));
         col.add(play);
 
-        Button settings = new Button("Settings");
+        JButton settings = new JButton("Settings");
         settings.addActionListener(e -> setState(AppState.SETTINGS));
         col.add(settings);
 
-        Button exit = new Button("Exit");
+        JButton exit = new JButton("Exit");
         exit.addActionListener(e -> gameWindow.dispatchEvent(new WindowEvent(gameWindow, WindowEvent.WINDOW_CLOSING)));
         col.add(exit);
 
-        p.add(new Panel());
+        p.add(new JPanel());
 
         return p;
     }
 
-    private Panel buildLevelSelectPanel() {
-        Panel p = new Panel(new BorderLayout());
+    private JPanel buildLevelSelectPanel() {
+        JPanel p = new JPanel(new BorderLayout());
 
         Label title = new Label("Select a Level", Label.CENTER);
         title.setFont(new Font("SansSerif", Font.BOLD, 36));
         p.add(title, BorderLayout.NORTH);
 
-        Panel levelGrid = new Panel(new GridLayout(0, 7, 20, 20));
+        JPanel levelGrid = new JPanel(new GridLayout(0, 7, 20, 20));
         final File[] levels = dataManager.getLevelList();
         for(File level : levels) {
-            Button b = new Button(DataManager.getLevelName(level));
+            JButton b = new JButton(DataManager.getLevelName(level));
             b.addActionListener(e -> {
                 //TODO(): Set what level to load and switch to game panel
             });
@@ -120,13 +112,13 @@ public class LogicaMagna {
         );
         levelGrid.setPreferredSize(dimension);
 
-        Panel center = new Panel(new GridBagLayout());
+        JPanel center = new JPanel(new GridBagLayout());
         center.add(levelGrid);
         p.add(center, BorderLayout.CENTER);
 
-        Button back = new Button("Back");
+        JButton back = new JButton("Back");
         back.addActionListener(e -> setState(AppState.MENU));
-        Panel south = new Panel(new FlowLayout(FlowLayout.LEFT));
+        JPanel south = new JPanel(new FlowLayout(FlowLayout.LEFT));
         south.add(back);
         p.add(south, BorderLayout.SOUTH);
 
@@ -134,14 +126,14 @@ public class LogicaMagna {
         return p;
     }
 
-    private Panel buildGamePanel() {
-        Panel p = new Panel();
+    private JPanel buildGamePanel() {
+        JPanel p = new JPanel();
         // TODO(): implement
         return p;
     }
 
-    private Panel buildSettingsPanel() {
-        Panel p = new Panel();
+    private JPanel buildSettingsPanel() {
+        JPanel p = new JPanel();
         // TODO(): implement
         return p;
     }

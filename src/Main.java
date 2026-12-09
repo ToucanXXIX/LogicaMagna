@@ -1,7 +1,6 @@
+import javax.swing.SwingUtilities;
+
 void main() {
-    LogicaMagna game = new LogicaMagna();
-    var dirList = new DataManager(new File("./data")).getLevelList();
-    for(var file : dirList) {
-        System.out.println(file.toString());
-    }
+    SwingUtilities.invokeLater(LogicaMagna::new);
+    //LogicaMagna game = new LogicaMagna();
 }
