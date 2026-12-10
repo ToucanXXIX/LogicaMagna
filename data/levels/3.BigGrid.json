@@ -1,5 +1,17 @@
 {
   "name": "Sandbox",
   "cols": 18,
-  "rows": 18
+  "rows": 18,
+  "inputs": [
+    {
+      "label": "Input 1",
+      "row": 5
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Output 1",
+      "row": 13
+    }
+  ]
 }

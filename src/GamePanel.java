@@ -26,7 +26,11 @@ public class GamePanel extends JPanel {
         palette.removeAll();
         palette.add(back);
 
-        //TODO(): add gate selection
+        for(GateType gate : GateType.values()) {
+            JButton button = new JButton(gate.name());
+            button.addActionListener(e-> gameBoard.setSelectedGate(gate));
+            palette.add(button);
+        }
 
         palette.revalidate();
         palette.repaint();

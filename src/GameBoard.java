@@ -40,7 +40,6 @@ public class GameBoard extends JPanel {
             public void mousePressed(MouseEvent e) {
                 if(currentLevel == null) return; //shouldn't get into this state really
                 Point c = toCell(e);
-                selectedGate = GateType.AND;
                 if(SwingUtilities.isLeftMouseButton(e) && canPlace(selectedGate, c.x, c.y)) {
                     placedGates.add(new PlacedGate(selectedGate, c.x, c.y));
                 } else if(SwingUtilities.isRightMouseButton(e)) {
@@ -135,6 +134,9 @@ public class GameBoard extends JPanel {
             graphics2D.drawLine(0, row * CELL, currentLevel.cols * CELL, row * CELL);
         }
 
+        drawPorts(graphics2D, currentLevel.inputs, 0);
+        drawPorts(graphics2D, currentLevel.outputs, currentLevel.cols - 1);
+
         //Gates
         for(PlacedGate gate : placedGates) {
             drawGate(graphics2D, gate.type(), gate.x(), gate.y(), 1.0f);
@@ -175,5 +177,18 @@ public class GameBoard extends JPanel {
         }
 
         graphics2D.setComposite(old);
+    }
+
+    private void drawPorts(Graphics2D graphics2D, List<Level.Port> ports, int col) {
+        graphics2D.setFont(getFont().deriveFont(Font.BOLD, 14f));
+        FontMetrics fontMetrics = graphics2D.getFontMetrics();
+        for(Level.Port port : ports) {
+            final int cx = col * CELL + CELL / 2;
+            final int cy = port.row * CELL + CELL / 2;
+            graphics2D.setColor(Color.RED);
+            graphics2D.fillOval(cx - 16, cy - 16, 32, 32);
+            graphics2D.setColor(Color.BLACK);
+            graphics2D.drawString(port.label, cx - fontMetrics.stringWidth(port.label), cy + fontMetrics.getAscent() / 2 - 1);
+        }
     }
 }
