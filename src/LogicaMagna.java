@@ -22,6 +22,8 @@ public class LogicaMagna {
 
     private final DataManager dataManager;
 
+    private GamePanel gamePanel;
+
     /**
      * Basic window setup
      */
@@ -55,6 +57,10 @@ public class LogicaMagna {
         gameWindow.setVisible(true);
     }
 
+    /**
+     * Sets up main menu
+     * @return main menu panel
+     */
     private JPanel buildMenuPanel() {
         JPanel p = new JPanel(new GridLayout(1, 3));
         p.add(new JPanel());
@@ -86,6 +92,10 @@ public class LogicaMagna {
         return p;
     }
 
+    /**
+     * Sets up level selection panel
+     * @return Level selection panel
+     */
     private JPanel buildLevelSelectPanel() {
         JPanel p = new JPanel(new BorderLayout());
 
@@ -98,7 +108,8 @@ public class LogicaMagna {
         for(File level : levels) {
             JButton b = new JButton(DataManager.getLevelName(level));
             b.addActionListener(e -> {
-                //TODO(): Set what level to load and switch to game panel
+                gamePanel.loadLevel(DataManager.loadLevel(level));
+                setState(AppState.GAME);
             });
             levelGrid.add(b);
         }
@@ -126,18 +137,29 @@ public class LogicaMagna {
         return p;
     }
 
+    /**
+     * Sets up game panel
+     * @return game panel
+     */
     private JPanel buildGamePanel() {
-        JPanel p = new JPanel();
-        // TODO(): implement
-        return p;
+        gamePanel = new GamePanel(() -> setState(AppState.LEVEL_SELECT));
+        return gamePanel;
     }
 
+    /**
+     * Sets up settings panel
+     * @return settings panel
+     */
     private JPanel buildSettingsPanel() {
         JPanel p = new JPanel();
         // TODO(): implement
         return p;
     }
 
+    /**
+     * Sets current app state, changing currently shown panel
+     * @param newState state and panel to switch to
+     */
     public void setState(AppState newState) {
         state = newState;
         cards.show(views, state.name());

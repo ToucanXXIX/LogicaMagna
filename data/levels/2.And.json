@@ -1,3 +1,5 @@
 {
-  "name": "And Gate"
+  "name": "And Gate",
+  "cols": 10,
+  "rows": 4
 }
