@@ -6,7 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameBoard extends JPanel {
-    private final int CELL = 48;
+    /** Cell pixel size*/
+    private final int CELL = 32;
+
     public record PlacedGate(GateType type, int x, int y) {
         boolean covers(int cx, int cy) {
             return cx >= x && cx < x + type.width && cy >= y && cy < y + type.height;
@@ -18,6 +20,9 @@ public class GameBoard extends JPanel {
     private final List<PlacedGate> placedGates = new ArrayList<>();
     private Point hover = null;
 
+    /**
+     * Constructor
+     */
     public GameBoard() {
         MouseAdapter mouse = new MouseAdapter() {
             @Override
@@ -35,6 +40,7 @@ public class GameBoard extends JPanel {
             public void mousePressed(MouseEvent e) {
                 if(currentLevel == null) return; //shouldn't get into this state really
                 Point c = toCell(e);
+                selectedGate = GateType.AND;
                 if(SwingUtilities.isLeftMouseButton(e) && canPlace(selectedGate, c.x, c.y)) {
                     placedGates.add(new PlacedGate(selectedGate, c.x, c.y));
                 } else if(SwingUtilities.isRightMouseButton(e)) {
@@ -131,9 +137,43 @@ public class GameBoard extends JPanel {
 
         //Gates
         for(PlacedGate gate : placedGates) {
-            //TODO(): draw gates :)
+            drawGate(graphics2D, gate.type(), gate.x(), gate.y(), 1.0f);
         }
 
         graphics2D.dispose();
+    }
+
+    private void drawGate(Graphics2D graphics2D, GateType gate, int x, int y, float alpha) {
+        Composite old = graphics2D.getComposite();
+        graphics2D.setComposite(AlphaComposite.SrcOver.derive(alpha));
+
+        final int px = x * CELL + 4;
+        final int py = y * CELL + 4;
+        final int pw = gate.width  * CELL - 8;
+        final int ph = gate.height * CELL - 8;
+
+        graphics2D.setColor(Color.BLACK);
+        graphics2D.fillRoundRect(px, py, pw, ph, 16, 16);
+
+        graphics2D.setFont(getFont().deriveFont(Font.BOLD, 14f));
+        FontMetrics fontMetrics = graphics2D.getFontMetrics();
+        graphics2D.setColor(Color.WHITE);
+        final int textPosX = px + (pw - fontMetrics.stringWidth(gate.name())) / 2;
+        final int textPosY = py + ph / 2 + fontMetrics.getAscent() / 2 - 2;
+        graphics2D.drawString(gate.name(), textPosX, textPosY);
+
+        graphics2D.setColor(Color.RED);
+        for(final int[] pin : gate.inPins) {
+            final int pinX = (x + pin[0]) * CELL - 5;
+            final int pinY = (y + pin[1]) * CELL + CELL / 2 - 5;
+            graphics2D.fillOval(pinX, pinY, 10, 10);
+        }
+        for(final int[] pin : gate.outPins) {
+            final int pinX = (x + pin[0] + 1) * CELL - 5;
+            final int pinY = (y + pin[1]) * CELL + CELL / 2 - 5;
+            graphics2D.fillOval(pinX, pinY, 10, 10);
+        }
+
+        graphics2D.setComposite(old);
     }
 }
